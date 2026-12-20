@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mohammad Taha | Software Engineer</title>
+  <meta name="description" content="Mohammad Taha, computer science student at George Mason University seeking software engineering internships.">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      var dark = t ? t === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      if (t) document.documentElement.setAttribute("data-theme", t);
+      if (dark) document.documentElement.classList.add("is-dark");
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fafaf9;
+      --surface: #ffffff;
+      --text: #1c1917;
+      --muted: #57534e;
+      --faint: #a8a29e;
+      --line: #e7e5e4;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+    }
+    :root[data-theme="dark"] {
+      --bg: #0c0a09;
+      --surface: #1c1917;
+      --text: #f5f5f4;
+      --muted: #a8a29e;
+      --faint: #78716c;
+      --line: #292524;
+      --accent: #60a5fa;
+      --accent-soft: #172554;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0c0a09;
+        --surface: #1c1917;
+        --text: #f5f5f4;
+        --muted: #a8a29e;
+        --faint: #78716c;
+        --line: #292524;
+        --accent: #60a5fa;
+        --accent-soft: #172554;
+      }
+    }
+    .theme-toggle {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px; margin-left: 20px; border-radius: 8px;
+      border: 1px solid var(--line); background: var(--surface); color: var(--muted);
+      cursor: pointer; transition: color .15s, border-color .15s;
+    }
+    .theme-toggle:hover { color: var(--text); border-color: var(--faint); }
+    .theme-toggle svg { width: 18px; height: 18px; }
+    .theme-toggle .sun { display: none; }
+    :root.is-dark .theme-toggle .sun { display: block; }
+    :root.is-dark .theme-toggle .moon { display: none; }
+    nav .right { display: flex; align-items: center; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--bg); }
+    #bg {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      z-index: -1; pointer-events: none;
+    }
+    body {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background: transparent;
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 17px;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: color-mix(in srgb, var(--bg) 85%, transparent);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 60px; }
+    .logo { font-family: "JetBrains Mono", monospace; font-weight: 500; color: var(--text); }
+    .logo:hover { text-decoration: none; }
+    nav ul { list-style: none; display: flex; gap: 24px; }
+    nav ul a { color: var(--muted); font-size: 15px; }
+    nav ul a:hover { color: var(--text); text-decoration: none; }
+
+    header { padding: 96px 0 72px; }
+    .avatar {
+      display: block; width: 120px; height: 120px; border-radius: 50%;
+      object-fit: cover; margin-bottom: 28px;
+      border: 3px solid var(--surface);
+      box-shadow: 0 0 0 1px var(--line), 0 8px 24px rgba(0,0,0,.08);
+    }
+    .eyebrow {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px; color: var(--accent); margin-bottom: 16px;
+    }
+    h1 { font-size: clamp(36px, 6vw, 52px); line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; }
+    .tagline { margin-top: 20px; font-size: 20px; color: var(--muted); max-width: 560px; }
+    .status {
+      display: inline-flex; align-items: center; gap: 8px;
+      margin-top: 28px; padding: 6px 14px;
+      background: var(--accent-soft); color: var(--accent);
+      border-radius: 999px; font-size: 14px; font-weight: 500;
+    }
+    .status::before {
+      content: ""; width: 8px; height: 8px; border-radius: 50%;
+      background: #22c55e; box-shadow: 0 0 0 3px color-mix(in srgb, #22c55e 25%, transparent);
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .btn {
+      display: inline-block; padding: 11px 20px; border-radius: 8px;
+      font-weight: 500; font-size: 15px; border: 1px solid var(--line);
+      color: var(--text); background: var(--surface); transition: border-color .15s, transform .15s;
+    }
+    .btn:hover { text-decoration: none; border-color: var(--faint); transform: translateY(-1px); }
+    .btn.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+    section { padding: 56px 0; border-top: 1px solid var(--line); }
+    h2 {
+      font-family: "JetBrains Mono", monospace; font-size: 14px; font-weight: 500;
+      text-transform: uppercase; letter-spacing: 0.08em; color: var(--faint); margin-bottom: 28px;
+    }
+    p + p { margin-top: 16px; }
+    .about p { color: var(--muted); }
+    .about strong { color: var(--text); font-weight: 600; }
+
+    .item { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; }
+    .item + .item { margin-top: 36px; }
+    .item h3 { font-size: 18px; font-weight: 600; }
+    .item .org { color: var(--muted); }
+    .item .when { font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--faint); white-space: nowrap; padding-top: 4px; }
+    .item ul { grid-column: 1 / -1; margin-top: 10px; padding-left: 18px; color: var(--muted); }
+    .item li + li { margin-top: 6px; }
+
+    .project {
+      display: block; padding: 28px; border: 1px solid var(--line); border-radius: 12px;
+      background: var(--surface); color: var(--text); transition: border-color .15s, transform .15s;
+    }
+    .project:hover { text-decoration: none; border-color: var(--accent); transform: translateY(-2px); }
+    .project-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+    .project h3 { font-size: 20px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+    .project + .project { margin-top: 20px; }
+    .badge {
+      font-size: 12px; font-weight: 500; padding: 3px 9px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent);
+    }
+    .project code { font-family: "JetBrains Mono", monospace; font-size: 13px; }
+    .project .arrow { color: var(--faint); font-size: 18px; transition: color .15s; }
+    .project:hover .arrow { color: var(--accent); }
+    .project p { color: var(--muted); margin-top: 10px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .tag img, .tag svg { width: 14px; height: 14px; flex-shrink: 0; }
+    .tag svg { color: var(--accent); }
+    .tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: "JetBrains Mono", monospace; font-size: 12px;
+      padding: 4px 10px; border-radius: 6px; background: var(--bg); border: 1px solid var(--line); color: var(--muted);
+    }
+
+    .highlights { margin-top: 12px; padding-left: 18px; color: var(--muted); font-size: 15px; }
+    .highlights li + li { margin-top: 4px; }
+    .item ul.plain { list-style: none; padding-left: 0; font-size: 15px; }
+    .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; }
+    .skills h3 { font-size: 15px; font-weight: 600; margin-bottom: 10px; }
+    .skills .tags { margin-top: 0; }
+
+    .contact p { color: var(--muted); max-width: 520px; }
+    .links { list-style: none; margin-top: 24px; display: grid; gap: 10px; }
+    .links li { display: flex; gap: 16px; }
+    .links span { font-family: "JetBrains Mono", monospace; font-size: 14px; color: var(--faint); width: 80px; flex-shrink: 0; padding-top: 2px; }
+
+    footer { padding: 40px 0 56px; border-top: 1px solid var(--line); color: var(--faint); font-size: 14px; }
+
+    @media (max-width: 560px) {
+      nav ul { gap: 16px; }
+      nav ul li:nth-child(n+3) { display: none; }
+      .theme-toggle { margin-left: 14px; }
+      header { padding: 64px 0 48px; }
+      .item { grid-template-columns: 1fr; }
+      .item .when { padding-top: 0; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bg" aria-hidden="true"></canvas>
+
+  <nav>
+    <div class="wrap">
+      <a href="#" class="logo">taha.dev</a>
+      <div class="right">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light and dark mode">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+
+    <header>
+      <p class="eyebrow">Hi, I'm</p>
+      <h1>Mohammad Taha</h1>
+      <p class="tagline">Computer science student at George Mason University building backend systems and AI-powered software.</p>
+      <div class="status">Open to SWE internships · Willing to relocate</div>
+      <div class="actions">
+        <a class="btn primary" href="resume.pdf" target="_blank" rel="noopener">View resume</a>
+        <a class="btn" href="https://github.com/TahaM23" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/mohammadtaha11/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </header>
+
+    <section id="about" class="about">
+      <h2>About</h2>
+      <p>I'm a computer science student at <strong>George Mason University</strong>, graduating in December 2027. My focus is backend engineering, and I've worked professionally on REST APIs, SQL databases and automated testing in Java and Python.</p>
+      <p>I'm also interested in applied AI, particularly in making machine learning systems dependable enough for production use. I'm currently seeking a software engineering internship and am open to relocating.</p>
+    </section>
+
+    <section id="experience">
+      <h2>Experience</h2>
+      <div class="item">
+        <div>
+          <h3>Software Engineer Intern</h3>
+          <div class="org">Vertisystem · Remote</div>
+        </div>
+        <div class="when">Jun 2026 to Aug 2026</div>
+        <ul>
+          <li>Built and documented 12 production REST APIs in Java 17, Spring Boot, and SQL Server for internal and operational workflows.</li>
+          <li>Raised automated test coverage to 80% with 85+ JUnit 5 and Mockito tests, catching 6 breaking regressions before release.</li>
+          <li>Made data loading 35% faster by finding and fixing slow SQL Server queries.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <div>
+          <h3>Undergraduate Research Assistant</h3>
+          <div class="org">Department of Computer Science, GMU</div>
+        </div>
+        <div class="when">May 2025 to Aug 2025</div>
+        <ul>
+          <li>Built an internal GitHub operations tool that automated status tracking across 150+ active repositories, working from requirements gathered with 4 stakeholders.</li>
+          <li>Cut data processing time from hours to under 5 minutes with a Python (FastAPI) and PostgreSQL integration and reporting service.</li>
+          <li>Designed least-privilege role-based access control across 3 integrated platforms.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <a class="project" href="https://github.com/TahaM23/Cartagraph" target="_blank" rel="noopener">
+        <div class="project-top">
+          <h3>Cartograph</h3>
+          <span class="arrow">↗</span>
+        </div>
+        <p>An AI-assisted code analysis app that turns codebases of up to 5,000 files into interactive dependency graphs.</p>
+        <ul class="highlights">
+          <li>Deterministic SHA-256 caching layer that removes 100% of repeat AI token costs.</li>
+          <li>Automated evaluation pipeline that caught 21 of 21 simulated LLM failures and prompt-injection attacks.</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">TypeScript</span>
+          <span class="tag">Next.js</span>
+          <span class="tag">React</span>
+          <span class="tag">Supabase</span>
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">OpenAI</span>
+          <span class="tag">LangSmith</span>
+        </div>
+      </a>
+      <a class="project" href="https://policy-compiler.vercel.app" target="_blank" rel="noopener">
+        <div class="project-top">
+          <h3>PolicyC <span class="badge">Live demo</span></h3>
+          <span class="arrow">↗</span>
+        </div>
+        <p>A policy-to-classifier compiler. Write guardrail rules in plain English and it distills them into small local classifiers, so apps don't need to call an LLM judge at runtime.</p>
+        <ul class="highlights">
+          <li>Compiles YAML rules into INT8 DeBERTa-v3-small models served by an ONNX Runtime sidecar.</li>
+          <li>Synthetic hard-negative data pipeline with automated F1 and false-positive gates to cut wrong blocks on safe queries.</li>
+          <li>Drop-in <code>@guard</code> Python decorator and a confidence cascade for borderline cases.</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">PyTorch</span>
+          <span class="tag">Hugging Face</span>
+          <span class="tag">ONNX Runtime</span>
+          <span class="tag">Next.js</span>
+        </div>
+      </a>
+    </section>
+
+    <section id="education">
+      <h2>Education</h2>
+      <div class="item">
+        <div>
+          <h3>B.S. Computer Science</h3>
+          <div class="org">George Mason University · GPA 3.50</div>
+        </div>
+        <div class="when">Exp. Dec 2027</div>
+        <ul class="plain">
+          <li>Coursework: Applied Machine Learning, Data Structures and Algorithms, Systems Programming, Computer Architecture, Object-Oriented Programming, Discrete Mathematics, Linear Algebra</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="skills">
+        <div>
+          <h3>Languages</h3>
+          <div class="tags">
+            <span class="tag">Python</span><span class="tag">Java</span><span class="tag">TypeScript</span><span class="tag">JavaScript</span><span class="tag">SQL</span><span class="tag">C++</span><span class="tag">C</span>
+          </div>
+        </div>
+        <div>
+          <h3>Backend and data</h3>
+          <div class="tags">
+            <span class="tag">Spring Boot</span><span class="tag">FastAPI</span><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">PostgreSQL</span><span class="tag">SQL Server</span><span class="tag">Supabase</span><span class="tag">Snowflake</span>
+          </div>
+        </div>
+        <div>
+          <h3>AI and LLMs</h3>
+          <div class="tags">
+            <span class="tag">PyTorch</span><span class="tag">Hugging Face</span><span class="tag">OpenAI API</span><span class="tag">LangChain</span><span class="tag">LangGraph</span><span class="tag">RAG</span><span class="tag">MCP</span><span class="tag">LangSmith</span>
+          </div>
+        </div>
+        <div>
+          <h3>Tools and cloud</h3>
+          <div class="tags">
+            <span class="tag">Git</span><span class="tag">Docker</span><span class="tag">AWS</span><span class="tag">Azure</span><span class="tag">Linux</span><span class="tag">Jira</span><span class="tag">JUnit 5</span><span class="tag">Mockito</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2>Contact</h2>
+      <p>I'm looking for software engineering internships and I'm open to relocating anywhere. If you're hiring or just want to talk, reach out.</p>
+      <ul class="links">
+        <li><span>Email</span><a href="mailto:tahamohammad651@gmail.com">tahamohammad651@gmail.com</a></li>
+        <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/mohammadtaha11/" target="_blank" rel="noopener">in/mohammadtaha11</a></li>
+        <li><span>GitHub</span><a href="https://github.com/TahaM23" target="_blank" rel="noopener">github.com/TahaM23</a></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">© <span id="yr"></span> Mohammad Taha</div>
+  </footer>
+
+  <script>document.getElementById("yr").textContent = new Date().getFullYear();</script>
+  <script>
+  const isDark = () => document.documentElement.classList.contains("is-dark");
+  /* Theme toggle */
+  (function () {
+    const root = document.documentElement, mq = window.matchMedia("(prefers-color-scheme: dark)");
+    function apply(dark) {
+      root.classList.toggle("is-dark", dark);
+      document.querySelectorAll("img[data-mono]").forEach(img => {
+        img.src = "https://cdn.simpleicons.org/" + img.dataset.mono + (dark ? "/f5f5f4" : "/1c1917");
+      });
+    }
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const next = isDark() ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("theme", next); } catch (e) {}
+      apply(next === "dark");
+    });
+    mq.addEventListener("change", e => { if (!root.hasAttribute("data-theme")) apply(e.matches); });
+  })();
+
+  /* Logos for skill tags (Simple Icons). Black logos switch with the theme. */
+  (function () {
+    const icons = {
+      "Python": "python", "Java": "openjdk", "TypeScript": "typescript", "JavaScript": "javascript",
+      "C++": "cplusplus", "C": "c", "Spring Boot": "springboot", "FastAPI": "fastapi",
+      "Node.js": "nodedotjs", "Express": "express", "PostgreSQL": "postgresql",
+      "Supabase": "supabase", "Next.js": "nextdotjs",
+      "React": "react", "LangChain": "langchain",
+      "LangGraph": "langgraph", "LangSmith": "langchain", "MCP": "modelcontextprotocol",
+      "Git": "git", "Docker": "docker", "JUnit 5": "junit5",
+      "PyTorch": "pytorch", "Hugging Face": "huggingface", "ONNX Runtime": "onnx",
+      "Snowflake": "snowflake", "Linux": "linux", "Jira": "jira"
+    };
+    const mono = new Set(["express", "nextdotjs", "onnx", "linux", "langchain", "langgraph", "modelcontextprotocol"]);
+    const svg = d => '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
+    const db = svg('<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>');
+    const cloud = svg('<path d="M17.5 19H7a5 5 0 1 1 1.1-9.9A6 6 0 0 1 19.5 11a4 4 0 0 1-2 8z"/>');
+    const spark = svg('<path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/><path d="M19 17l.8 2.2L22 20l-2.2.8L19 23l-.8-2.2L16 20l2.2-.8z"/>');
+    const check = svg('<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>');
+    const node = svg('<circle cx="12" cy="12" r="3"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="12" cy="20" r="2"/><path d="M6.5 6.5l3.5 3.5M17.5 6.5L14 10M12 15v3"/>');
+    const generic = { "SQL": db, "SQL Server": db, "AWS": cloud, "Azure": cloud, "OpenAI": spark, "OpenAI API": spark, "Mockito": check, "RAG": node };
+    document.querySelectorAll(".tag").forEach(tag => {
+      const name = tag.textContent.trim();
+      if (generic[name]) { tag.insertAdjacentHTML("afterbegin", generic[name]); return; }
+      const slug = icons[name];
+      if (!slug) return;
+      const img = document.createElement("img");
+      if (mono.has(slug)) img.dataset.mono = slug;
+      img.src = "https://cdn.simpleicons.org/" + slug + (mono.has(slug) ? (isDark() ? "/f5f5f4" : "/1c1917") : "");
+      img.alt = ""; img.loading = "lazy";
+      img.onerror = () => img.remove();
+      tag.prepend(img);
+    });
+  })();
+
+  /* Interactive constellation background: points drift, link up nearby,
+     and gather toward the cursor. */
+  (function () {
+    const canvas = document.getElementById("bg");
+    const ctx = canvas.getContext("2d");
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let w, h, dpr, pts = [];
+    const mouse = { x: -9999, y: -9999 };
+    const LINK = 130, REACH = 180;
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth; h = window.innerHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = Math.round(Math.min(90, (w * h) / 14000));
+      pts = Array.from({ length: n }, () => ({
+        x: Math.random() * w, y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35,
+        r: Math.random() * 1.4 + 0.8
+      }));
+    }
+
+    function frame() {
+      const rgb = isDark() ? "96,165,250" : "37,99,235";
+      ctx.clearRect(0, 0, w, h);
+      for (const p of pts) {
+        if (!reduce) {
+          const dx = mouse.x - p.x, dy = mouse.y - p.y, d = Math.hypot(dx, dy);
+          if (d < REACH && d > 1) { p.vx += dx / d * 0.02; p.vy += dy / d * 0.02; }
+          p.vx *= 0.985; p.vy *= 0.985;
+          const sp = Math.hypot(p.vx, p.vy);
+          if (sp < 0.12) { p.vx += (Math.random() - 0.5) * 0.05; p.vy += (Math.random() - 0.5) * 0.05; }
+          p.x += p.vx; p.y += p.vy;
+          if (p.x < 0 || p.x > w) p.vx *= -1;
+          if (p.y < 0 || p.y > h) p.vy *= -1;
+        }
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(" + rgb + ",0.55)"; ctx.fill();
+      }
+      for (let i = 0; i < pts.length; i++) {
+        for (let j = i + 1; j < pts.length; j++) {
+          const a = pts[i], b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+          if (d < LINK) {
+            ctx.strokeStyle = "rgba(" + rgb + "," + (0.22 * (1 - d / LINK)) + ")";
+            ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          }
+        }
+        const p = pts[i], dm = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+        if (dm < REACH) {
+          ctx.strokeStyle = "rgba(" + rgb + "," + (0.35 * (1 - dm / REACH)) + ")";
+          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+        }
+      }
+      if (!reduce) requestAnimationFrame(frame);
+    }
+
+    window.addEventListener("resize", () => { resize(); if (reduce) frame(); });
+    window.addEventListener("pointermove", e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+    window.addEventListener("pointerleave", () => { mouse.x = mouse.y = -9999; });
+    document.addEventListener("mouseleave", () => { mouse.x = mouse.y = -9999; });
+    resize(); frame();
+  })();
+  </script>
+</body>
+</html>
